@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QMainWindow, QFrame, QHBoxLayout, QVBoxLayout
 from modules.app import app 
 from PyQt6.QtCore import Qt
-
+from modules.cointeiner import * 
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -9,8 +9,6 @@ class MainWindow(QMainWindow):
         self.WIDTH_WINDOW = 1024
         self.HEIGHT_WINDOW = 800
         
-        
-        #Karkade
         primary_screen = app.primaryScreen()
         screen_size = primary_screen.size()
         width_screen = screen_size.width()
@@ -24,24 +22,23 @@ class MainWindow(QMainWindow):
         self.main_frame = QFrame(parent = self)
         self.main_frame.setFixedSize(self.WIDTH_WINDOW, self.HEIGHT_WINDOW)
         self.main_frame.setStyleSheet("background-color: #566373")
+
+        # self.setCentralWidget(self.main_frame)
         
         self.main_layout = QHBoxLayout()
         self.main_frame.setLayout(self.main_layout)
-        self.main_layout.addWidget(self.main_frame)
+        # self.main_layout.addWidget(self.main_frame)
 
-        self.frame_scroll = QFrame(self.main_frame)
-        self.frame_scroll.setStyleSheet("background-color: #566373")
-        self.frame_scroll.setFixedSize(300 ,self.HEIGHT_WINDOW)
-        self.main_layout.addWidget(self.frame_scroll)
-
-
+        container = Container(self)
+        # container.characteristics(city = "Dnipro", time = "15:30",
+        #         weather = "cold", temperature = "11°", min_max_temperature = "Min.:-5°, Max.:1°")
+        
         self.frame_orange = QFrame(parent = self.main_frame)
         self.frame_orange.setStyleSheet("background-color: #FAAB9B")
         self.frame_orange.setFixedSize(700, 800)
         self.main_layout.addWidget(self.frame_orange)
 
 
-        #Karkad3e
         self.orange_layout = QVBoxLayout()
         self.frame_orange.setLayout(self.orange_layout)
 
@@ -60,4 +57,12 @@ class MainWindow(QMainWindow):
         self.frame_menu_2.setStyleSheet("background-color: #252526")
         self.orange_layout.addWidget(self.frame_menu_2)
 
+
 main_window = MainWindow()
+
+
+#FAAB9B - орандж
+#566373 - серый
+#252526 - черн
+#0B0F3B - темно синьий
+#E3CE46 - желт
