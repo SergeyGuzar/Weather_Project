@@ -1,0 +1,44 @@
+{
+    "coord": {
+        "lon": 34.9833,
+        "lat": 48.45
+    },
+    "weather": [
+        {
+            "id": 804,
+            "main": "Clouds",
+            "description": "overcast clouds",
+            "icon": "04n"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 265.76,
+        "feels_like": 265.76,
+        "temp_min": 265.76,
+        "temp_max": 265.76,
+        "pressure": 1039,
+        "humidity": 95,
+        "sea_level": 1039,
+        "grnd_level": 1026
+    },
+    "visibility": 10000,
+    "wind": {
+        "speed": 1.17,
+        "deg": 22,
+        "gust": 2.08
+    },
+    "clouds": {
+        "all": 91
+    },
+    "dt": 1796154460,
+    "sys": {
+        "country": "UA",
+        "sunrise": 1796101820,
+        "sunset": 1796132883
+    },
+    "timezone": 7200,
+    "id": 709930,
+    "name": "Dnipro",
+    "cod": 200
+}
