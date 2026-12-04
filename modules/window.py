@@ -21,16 +21,13 @@ class MainWindow(QMainWindow):
         self.main_frame = QFrame(parent = self)
         self.main_frame.setFixedSize(self.WIDTH_WINDOW, self.HEIGHT_WINDOW)
         
-        # self.background = container.load_img("Min screen.png", self.main_frame, self.WIDTH_WINDOW, self.HEIGHT_WINDOW)
-        self.main_frame.setStyleSheet("background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1, stop: 0 #FFDF56, stop: 1 #87CEFA)")
+
+        self.main_frame.setStyleSheet("background: qlineargradient(x1: 0, y1: 1, x2: 1, y2: 0, stop: 0 #87CEFA, stop: 1 #FFDF56)")
         self.main_layout = QHBoxLayout()
         self.main_frame.setLayout(self.main_layout)
         conteiner = Container(self.main_frame, self, self.main_layout)
 
         
-        # self.main_layout.addWidget(self.main_frame)
-        # container.characteristics(city = "Dnipro", time = "15:30",
-        #         weather = "cold", temperature = "11°", min_max_temperature = "Min.:-5°, Max.:1°")
         
         self.frame_orange = QFrame(parent = self.main_frame)
         self.frame_orange.setStyleSheet("background: transparent")

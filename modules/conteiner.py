@@ -4,14 +4,14 @@ from PyQt6.QtCore import Qt, QEvent
 from PIL import Image
 from PIL.ImageQt import ImageQt
 from PyQt6.QtGui import QMouseEvent, QPixmap, QImage
-import requests, dotenv, json, os
+import requests, dotenv, json, os, datetime
 class Container(QScrollArea):
     def __init__(self, parent_frame: QFrame, object_window, main_layout: QHBoxLayout):
         super().__init__()
         self.frame_scroll = QFrame(parent_frame)  
-        self.frame_scroll.setStyleSheet("background-color: rgba(0, 0, 0, 40); border-radius: 15px")                                                                                                                                                                    
+        self.frame_scroll.setStyleSheet("background-color: rgba(0, 0, 0, 100)")                                                                                                                                                                    
         self.frame_scroll.setFixedSize(370 ,800)
-        main_layout.addWidget(self.frame_scroll)
+        main_layout.addWidget(self.frame_scroll, alignment= Qt.AlignmentFlag.AlignLeft)
 
 
         self.layout_frame_scroll = QVBoxLayout(self.frame_scroll)
@@ -49,13 +49,15 @@ class Container(QScrollArea):
         self.scroll_content_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.scroll.setWidget(self.scroll_content)
 
-
         
-        first_card = Cards( self.scroll_content, self.scroll_content_layout, self.scroll)
-        second_card = Cards( self.scroll_content, self.scroll_content_layout, self.scroll)
-
     
-
+        self.cards_list = []
+        self.cards_dict = {}
+        first_card = Cards("Дніпро", self.scroll_content, self.scroll_content_layout, self.scroll, self.cards_list, self.cards_dict)
+        second_card = Cards("Київ", self.scroll_content, self.scroll_content_layout, self.scroll, self.cards_list, self.cards_dict)
+        third_card = Cards("Львів", self.scroll_content, self.scroll_content_layout, self.scroll, self.cards_list, self.cards_dict)
+        fourth_card = Cards("Лондон", self.scroll_content, self.scroll_content_layout, self.scroll, self.cards_list, self.cards_dict)
+        
     def load_img(self,img_name, parents, width, height):
         self.path = os.path.join(__file__,"..","..", "images",f"{img_name}")
         self.path = os.path.abspath(self.path)
@@ -66,7 +68,6 @@ class Container(QScrollArea):
         self.label_image.setPixmap(self.pixmap)
         self.pixmap.scaled(width, height)   
         self.label_image.show()
-
 
 
 

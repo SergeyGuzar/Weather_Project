@@ -1,44 +1,48 @@
 {
     "coord": {
-        "lon": 34.9833,
-        "lat": 48.45
+        "lon": -0.1257,
+        "lat": 51.5085
     },
     "weather": [
         {
-            "id": 804,
-            "main": "Clouds",
-            "description": "overcast clouds",
-            "icon": "04n"
+            "id": 500,
+            "main": "Rain",
+            "description": "\u043b\u0435\u0433\u043a\u0438\u0439 \u0434\u043e\u0449",
+            "icon": "10n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": -3.05,
-        "feels_like": -3.05,
-        "temp_min": -3.05,
-        "temp_max": -3.05,
-        "pressure": 1027,
+        "temp": 11.33,
+        "feels_like": 10.97,
+        "temp_min": 10.32,
+        "temp_max": 11.86,
+        "pressure": 1035,
         "humidity": 94,
-        "sea_level": 1027,
-        "grnd_level": 1014
+        "sea_level": 1035,
+        "grnd_level": 1033
     },
     "visibility": 10000,
     "wind": {
-        "speed": 0.46,
-        "deg": 327,
-        "gust": 1.22
+        "speed": 2.57,
+        "deg": 120
+    },
+    "rain": {
+        "1h": 0.1
     },
     "clouds": {
         "all": 100
     },
-    "dt": 1796332249,
+    "dt": 1796401001,
     "sys": {
-        "country": "UA",
-        "sunrise": 1796274769,
-        "sunset": 1796305625
+        "type": 2,
+        "id": 2075535,
+        "country": "GB",
+        "sunrise": 1796370470,
+        "sunset": 1796399628
     },
-    "timezone": 7200,
-    "id": 709930,
-    "name": "Dnipro",
+    "timezone": 0,
+    "id": 2643743,
+    "name": "London",
     "cod": 200
 }
