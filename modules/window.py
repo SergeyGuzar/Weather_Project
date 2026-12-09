@@ -6,7 +6,7 @@ from modules.conteiner import *
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.WIDTH_WINDOW = 1024
+        self.WIDTH_WINDOW = 1200
         self.HEIGHT_WINDOW = 800
         
         primary_screen = app.primaryScreen()
@@ -25,13 +25,17 @@ class MainWindow(QMainWindow):
         self.main_frame.setStyleSheet("background: qlineargradient(x1: 0, y1: 1, x2: 1, y2: 0, stop: 0 #87CEFA, stop: 1 #FFDF56)")
         self.main_layout = QHBoxLayout()
         self.main_frame.setLayout(self.main_layout)
+        self.main_layout.setContentsMargins(0, 0, 20, 0)
+        self.main_layout.setSpacing(20)
+
+
         conteiner = Container(self.main_frame, self, self.main_layout)
 
         
         
         self.frame_orange = QFrame(parent = self.main_frame)
-        self.frame_orange.setStyleSheet("background: transparent")
-        self.frame_orange.setFixedSize(700, 800)
+        self.frame_orange.setStyleSheet("background: red")
+        self.frame_orange.setFixedSize(795, 733)
         self.main_layout.addWidget(self.frame_orange)
 
 

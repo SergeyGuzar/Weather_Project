@@ -1,48 +1,46 @@
 {
     "coord": {
-        "lon": -0.1257,
-        "lat": 51.5085
+        "lon": 30.5241,
+        "lat": 50.4501
     },
     "weather": [
         {
-            "id": 500,
-            "main": "Rain",
-            "description": "\u043b\u0435\u0433\u043a\u0438\u0439 \u0434\u043e\u0449",
-            "icon": "10n"
+            "id": 804,
+            "main": "Clouds",
+            "description": "\u0445\u043c\u0430\u0440\u043d\u043e",
+            "icon": "04n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 11.33,
-        "feels_like": 10.97,
-        "temp_min": 10.32,
-        "temp_max": 11.86,
-        "pressure": 1035,
-        "humidity": 94,
-        "sea_level": 1035,
-        "grnd_level": 1033
+        "temp": -0.37,
+        "feels_like": -0.37,
+        "temp_min": -0.37,
+        "temp_max": -0.37,
+        "pressure": 1004,
+        "humidity": 86,
+        "sea_level": 1004,
+        "grnd_level": 988
     },
     "visibility": 10000,
     "wind": {
-        "speed": 2.57,
-        "deg": 120
-    },
-    "rain": {
-        "1h": 0.1
+        "speed": 0.45,
+        "deg": 250,
+        "gust": 2.68
     },
     "clouds": {
         "all": 100
     },
-    "dt": 1796401001,
+    "dt": 1796832489,
     "sys": {
         "type": 2,
-        "id": 2075535,
-        "country": "GB",
-        "sunrise": 1796370470,
-        "sunset": 1796399628
+        "id": 2003742,
+        "country": "UA",
+        "sunrise": 1796795169,
+        "sunset": 1796824463
     },
-    "timezone": 0,
-    "id": 2643743,
-    "name": "London",
+    "timezone": 7200,
+    "id": 703448,
+    "name": "Kyiv",
     "cod": 200
 }

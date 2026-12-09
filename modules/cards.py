@@ -6,13 +6,14 @@ from PyQt6.QtGui import QMouseEvent, QPixmap, QImage
 import requests, dotenv, json, os, datetime
 from datetime import datetime, timedelta, timezone
 class Cards(QFrame):
-    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, list, dict ):
+    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict):
         super().__init__(parent_frame)
+
 
         self.setStyleSheet("background: transparent; border-radius: 6px")
         self.setFixedSize(330, 98)
         main_layout.addWidget(self)
-
+        
 
         self.layout = QHBoxLayout(self)
         self.layout.setContentsMargins(0, 5, 10, 5)
@@ -26,6 +27,10 @@ class Cards(QFrame):
         self.left_part_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
         
 
+        self.cards_dict = cards_dict
+        self.CITY = name_city
+        cards_dict[self.CITY] = self
+        self.clicked = False
         self.installEventFilter(self)
         
 
@@ -41,10 +46,9 @@ class Cards(QFrame):
         
         self.name_city = name_city
 
-        self.dict = dict
-        list.append(self)
-        for self.city in list:
-            dict[self.city] = False
+
+        
+        
         self.get_data(self.name_city)
         self.data()
 
@@ -91,13 +95,15 @@ class Cards(QFrame):
         text_min_max_temperature = QLabel(text = f"Макс.: {min_max_temperature[1]}, Мін.: {min_max_temperature[0]}", parent = self.right_part )
         text_min_max_temperature.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
         self.right_part_layout.addWidget(text_min_max_temperature)
-        self.clicked = False
 
     def eventFilter(self, obj, event: QMouseEvent):
         if obj == self:
-            if event.type() == QEvent.Type.MouseButtonRelease:
+            if event.type() == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
+                for card in self.cards_dict.values():
+                    card.setStyleSheet("background-color: transparent; border-radius: 6px")
+                    card.clicked = False
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 40); border-radius: 6px")
-                # self.clicked = True
+                self.clicked = True
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 40); border-radius: 6px")
             elif event.type() == QEvent.Type.Leave and self.clicked == False:
