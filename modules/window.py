@@ -1,10 +1,9 @@
 from PyQt6.QtWidgets import QMainWindow, QFrame, QHBoxLayout, QVBoxLayout
 from modules.app import app 
-from PyQt6.QtCore import Qt
 from modules.conteiner import *
-
+from modules.city_info import CityInfo
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self,):
         super().__init__()
         self.WIDTH_WINDOW = 1200
         self.HEIGHT_WINDOW = 800
@@ -27,35 +26,38 @@ class MainWindow(QMainWindow):
         self.main_frame.setLayout(self.main_layout)
         self.main_layout.setContentsMargins(0, 0, 20, 0)
         self.main_layout.setSpacing(20)
+        
 
 
+        
         conteiner = Container(self.main_frame, self, self.main_layout)
-
+        self.city_info = CityInfo(self.main_frame, self.main_layout, conteiner.clicked_city)
         
-        
-        self.frame_orange = QFrame(parent = self.main_frame)
-        self.frame_orange.setStyleSheet("background: red")
-        self.frame_orange.setFixedSize(795, 733)
-        self.main_layout.addWidget(self.frame_orange)
+        # self.frame_orange = QFrame(parent = self.main_frame)
+        # self.frame_orange.setStyleSheet("background: orange")
+        # self.frame_orange.setFixedSize(795, 733)
+        # self.main_layout.addWidget(self.frame_orange)
 
 
-        self.orange_layout = QVBoxLayout()
-        self.frame_orange.setLayout(self.orange_layout)
+        # self.orange_layout = QVBoxLayout()
+        # self.frame_orange.setLayout(self.orange_layout)
 
-        self.frame_setings = QFrame(parent = self.frame_orange )  
-        self.frame_setings.setFixedSize(675, 40)
-        self.frame_setings.setStyleSheet("background: transparent")
-        self.orange_layout.addWidget(self.frame_setings)
+        # self.frame_setings = QFrame(parent = self.frame_orange )  
+        # self.frame_setings.setFixedSize(790, 36)
+        # self.frame_setings.setStyleSheet("background: red")
+        # self.orange_layout.addWidget(self.frame_setings)
         
-        self.frame_menu_1 = QFrame(parent= self.frame_orange)
-        self.frame_menu_1.setFixedSize(675, 300)
-        self.frame_menu_1.setStyleSheet("background: transparent")
-        self.orange_layout.addWidget(self.frame_menu_1)
+        # self.frame_menu_1 = QFrame(parent= self.frame_orange)
+        # self.frame_menu_1.setFixedSize(790, 303)
+        # self.frame_menu_1.setStyleSheet("background: red")
+        # self.orange_layout.addWidget(self.frame_menu_1)
         
-        self.frame_menu_2 = QFrame(parent= self.frame_orange)
-        self.frame_menu_2.setFixedSize(675, 350)
-        self.frame_menu_2.setStyleSheet("background: transparent")
-        self.orange_layout.addWidget(self.frame_menu_2)
+        # self.frame_menu_2 = QFrame(parent= self.frame_orange)
+        # self.frame_menu_2.setFixedSize(790, 364)
+        # self.frame_menu_2.setStyleSheet("background: red")
+        # self.orange_layout.addWidget(self.frame_menu_2)
+
+
 
 
 main_window = MainWindow()
