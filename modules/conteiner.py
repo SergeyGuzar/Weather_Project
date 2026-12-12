@@ -6,17 +6,17 @@ import requests, dotenv, json, os
 class Container(QScrollArea):
     def __init__(self, parent_frame: QFrame, object_window, main_layout: QHBoxLayout):
         super().__init__()
-        self.frame_scroll = QFrame(parent_frame)  
-        self.frame_scroll.setStyleSheet("background-color: rgba(0, 0, 0, 0.4)")                                                                                                                                                                    
-        self.frame_scroll.setFixedSize(370 ,800)
+        self.frame_scroll = Frame(parent = parent_frame, background = "rgba(0, 0, 0, 0.4)", width = 370, height = 800)  
+        # self.frame_scroll.setStyleSheet("background-color: rgba(0, 0, 0, 0.4)")                                                                                                                                                                    
+        # self.frame_scroll.setFixedSize(370 ,800)
         main_layout.addWidget(self.frame_scroll)
         
 
 
-        self.layout_frame_scroll = QVBoxLayout(self.frame_scroll)
+        # self.layout_frame_scroll = QVBoxLayout(self.frame_scroll)
 
         self.button_on_off = QPushButton(parent = self.frame_scroll)
-        self.layout_frame_scroll.addWidget(self.button_on_off,  alignment= Qt.AlignmentFlag.AlignRight)
+        self.frame_scroll.layout.addWidget(self.button_on_off,  alignment= Qt.AlignmentFlag.AlignRight)
         self.switch = "light.png"
         
         self.switch_button = Image_load(self.switch, self.button_on_off, 44, 24)
@@ -38,26 +38,25 @@ class Container(QScrollArea):
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         
-        self.scroll_content = QFrame(self)
-        self.scroll_content.setFixedWidth(350)
-        self.layout_frame_scroll.addWidget(self)
+        self.scroll_content = Frame(self, width = 350)
+        # self.scroll_content.setFixedWidth(350)
+        self.frame_scroll.layout.addWidget(self)
         self.setStyleSheet("background: transparent")
         
 
-        self.scroll_content_layout = QVBoxLayout(self.scroll_content)
-        self.scroll_content_layout.setSpacing(10)
-        self.scroll_content_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        # self.scroll_content_layout = QVBoxLayout(self.scroll_content)
+        self.scroll_content.layout.setSpacing(10)
+        self.scroll_content.layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.setWidget(self.scroll_content)
 
         
     
 
         self.cards_dict = {}
-        self.clicked_city = ""
-        first_card = Cards("Дніпро", self.scroll_content, self.scroll_content_layout, self, self.cards_dict, self.clicked_city )
-        second_card = Cards("Київ", self.scroll_content, self.scroll_content_layout, self, self.cards_dict, self.clicked_city)
-        third_card = Cards("Львів", self.scroll_content, self.scroll_content_layout, self, self.cards_dict, self.clicked_city)
-        fourth_card = Cards("Лондон", self.scroll_content, self.scroll_content_layout, self, self.cards_dict, self.clicked_city)
+        first_card = Cards("Дніпро", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
+        second_card = Cards("Київ", self.scroll_content, self.scroll_content.layout, self, self.cards_dict)
+        third_card = Cards("Львів", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
+        fourth_card = Cards("Лондон", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
 
         
 

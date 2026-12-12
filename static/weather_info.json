@@ -1,4 +1,47 @@
 {
-    "cod": "400",
-    "message": "Nothing to geocode"
+    "coord": {
+        "lon": 35.0418,
+        "lat": 48.468
+    },
+    "weather": [
+        {
+            "id": 601,
+            "main": "Snow",
+            "description": "\u0441\u043d\u0456\u0433",
+            "icon": "13n"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 0.68,
+        "feels_like": -2.23,
+        "temp_min": 0.68,
+        "temp_max": 0.68,
+        "pressure": 1008,
+        "humidity": 99,
+        "sea_level": 1008,
+        "grnd_level": 997
+    },
+    "visibility": 1326,
+    "wind": {
+        "speed": 2.51,
+        "deg": 295,
+        "gust": 4.85
+    },
+    "snow": {
+        "1h": 1.7
+    },
+    "clouds": {
+        "all": 100
+    },
+    "dt": 1797097385,
+    "sys": {
+        "country": "UA",
+        "sunrise": 1797052937,
+        "sunset": 1797083086
+    },
+    "timezone": 7200,
+    "id": 709930,
+    "name": "Dnipro",
+    "cod": 200
 }

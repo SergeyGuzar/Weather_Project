@@ -4,12 +4,13 @@ from PyQt6.QtGui import QMouseEvent
 import datetime
 from datetime import datetime, timedelta, timezone
 from modules.API import APIRequest
+from modules.frames import Frame
 
 class Cards(QFrame):
-    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, clicked_city):
+    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict):
         super().__init__(parent_frame)
 
-        self.clicked_city = clicked_city
+
         self.setStyleSheet("background: transparent; border-radius: 6px")
         self.setFixedSize(330, 98)
         main_layout.addWidget(self)
@@ -19,12 +20,9 @@ class Cards(QFrame):
         self.layout.setContentsMargins(0, 5, 10, 5)
     
         
-        self.left_part = QFrame(self)
-        self.left_part.setStyleSheet("background: transparent")
-        self.left_part.setFixedSize(160, 88)
+        self.left_part = Frame(parent = self, width = 160, height= 88)
         self.layout.addWidget(self.left_part)
-        self.left_part_layout = QVBoxLayout(self.left_part)
-        self.left_part_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.left_part.layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
         
 
         self.cards_dict = cards_dict
@@ -33,14 +31,10 @@ class Cards(QFrame):
         self.clicked = False
         
 
-        self.right_part = QFrame(self)
-        self.right_part.setStyleSheet("background: transparent")
-        self.right_part.setFixedSize(170, 88)
+        self.right_part = Frame(parent = self, width = 170, height= 88)
         self.layout.addWidget(self.right_part)
-        
-        self.right_part_layout = QVBoxLayout(self.right_part)
-        self.right_part_layout.setContentsMargins(0, 0, 10, 0)
-        self.right_part_layout.setAlignment(Qt.AlignmentFlag.AlignRight)
+        self.right_part.layout.setContentsMargins(0, 0, 10, 0)
+        self.right_part.layout.setAlignment(Qt.AlignmentFlag.AlignRight)
 
 
         
@@ -74,25 +68,25 @@ class Cards(QFrame):
     def characteristics(self, city, time, weather, temperature, min_max_temperature):
         self.text_city = QLabel(text = city, parent = self.left_part)
         self.text_city.setStyleSheet("font-family: Robot; font-size: 24px; font-weight: 500; color: white")
-        self.left_part_layout.addWidget(self.text_city)
+        self.left_part.layout.addWidget(self.text_city)
     
         
         self.text_time = QLabel(text = time, parent = self.left_part )
         self.text_time.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
-        self.left_part_layout.addWidget(self.text_time)
+        self.left_part.layout.addWidget(self.text_time)
 
         text_weather = QLabel(text = weather, parent = self.left_part )
         text_weather.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
-        self.left_part_layout.addWidget(text_weather)
+        self.left_part.layout.addWidget(text_weather)
 
         text_temperature = QLabel(text = str(temperature), parent = self.right_part )
         text_temperature.setStyleSheet("font-family: Robot; font-size: 44px; color: white; font-weight: 500")
-        self.right_part_layout.addWidget(text_temperature)
+        self.right_part.layout.addWidget(text_temperature)
         text_temperature.setAlignment(Qt.AlignmentFlag.AlignRight)
         
         text_min_max_temperature = QLabel(text = f"Макс.: {min_max_temperature[1]}, Мін.: {min_max_temperature[0]}", parent = self.right_part )
         text_min_max_temperature.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
-        self.right_part_layout.addWidget(text_min_max_temperature)
+        self.right_part.layout.addWidget(text_min_max_temperature)
 
     def eventFilter(self, obj, event: QMouseEvent):
         if obj == self:
@@ -104,7 +98,7 @@ class Cards(QFrame):
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
                 self.text_city.setText(f"➢ {self.CITY}")
                 self.clicked = True
-                self.clicked_city = self.CITY
+                self.request_info_city = APIRequest(self.CITY, "weather_info.json")
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
             elif event.type() == QEvent.Type.Leave and self.clicked == False:
