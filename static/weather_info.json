@@ -5,40 +5,37 @@
     },
     "weather": [
         {
-            "id": 601,
-            "main": "Snow",
-            "description": "\u0441\u043d\u0456\u0433",
-            "icon": "13n"
+            "id": 803,
+            "main": "Clouds",
+            "description": "\u0440\u0432\u0430\u043d\u0456 \u0445\u043c\u0430\u0440\u0438",
+            "icon": "04n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 0.68,
-        "feels_like": -2.23,
-        "temp_min": 0.68,
-        "temp_max": 0.68,
-        "pressure": 1008,
-        "humidity": 99,
-        "sea_level": 1008,
-        "grnd_level": 997
+        "temp": -4.02,
+        "feels_like": -8.53,
+        "temp_min": -4.02,
+        "temp_max": -4.02,
+        "pressure": 1027,
+        "humidity": 97,
+        "sea_level": 1027,
+        "grnd_level": 1015
     },
-    "visibility": 1326,
+    "visibility": 10000,
     "wind": {
-        "speed": 2.51,
-        "deg": 295,
-        "gust": 4.85
-    },
-    "snow": {
-        "1h": 1.7
+        "speed": 3.2,
+        "deg": 333,
+        "gust": 6.14
     },
     "clouds": {
-        "all": 100
+        "all": 78
     },
-    "dt": 1797097385,
+    "dt": 1797361990,
     "sys": {
         "country": "UA",
-        "sunrise": 1797052937,
-        "sunset": 1797083086
+        "sunrise": 1797312290,
+        "sunset": 1797342299
     },
     "timezone": 7200,
     "id": 709930,

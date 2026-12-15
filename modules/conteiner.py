@@ -53,10 +53,10 @@ class Container(QScrollArea):
     
 
         self.cards_dict = {}
-        first_card = Cards("Дніпро", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
-        second_card = Cards("Київ", self.scroll_content, self.scroll_content.layout, self, self.cards_dict)
-        third_card = Cards("Львів", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
-        fourth_card = Cards("Лондон", self.scroll_content, self.scroll_content.layout, self, self.cards_dict )
+        first_card = Cards("Дніпро", self.scroll_content, self.scroll_content.layout, self, self.cards_dict, parent_frame )
+        second_card = Cards("Київ", self.scroll_content, self.scroll_content.layout, self, self.cards_dict, parent_frame)
+        third_card = Cards("Львів", self.scroll_content, self.scroll_content.layout, self, self.cards_dict, parent_frame)
+        fourth_card = Cards("Лондон", self.scroll_content, self.scroll_content.layout, self, self.cards_dict, parent_frame )
 
         
 

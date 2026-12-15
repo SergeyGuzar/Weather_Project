@@ -1,7 +1,9 @@
 from PyQt6.QtWidgets import QMainWindow, QFrame, QHBoxLayout, QVBoxLayout
 from modules.app import app 
-from modules.conteiner import *
+from modules.conteiner import Container
 from modules.city_info import CityInfo
+from modules.cards import Cards
+from modules.frames import Frame
 from modules.sizes import *
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -28,7 +30,7 @@ class MainWindow(QMainWindow):
 
         
         conteiner = Container(self.main_frame, self, self.main_frame.layout)
-        self.city_info = CityInfo(self.main_frame, self.main_frame.layout)
+        city_info = CityInfo(self.main_frame, self.main_frame.layout)
         
 
 

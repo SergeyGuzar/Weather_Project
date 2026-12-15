@@ -4,13 +4,16 @@ from PyQt6.QtGui import QMouseEvent
 import datetime
 from datetime import datetime, timedelta, timezone
 from modules.API import APIRequest
+from modules.city_info import CityInfo
 from modules.frames import Frame
 
+
 class Cards(QFrame):
-    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict):
+    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, main_frame):
         super().__init__(parent_frame)
 
-
+        self.main_frame = main_frame
+        self.main_layout = main_layout
         self.setStyleSheet("background: transparent; border-radius: 6px")
         self.setFixedSize(330, 98)
         main_layout.addWidget(self)
@@ -44,7 +47,7 @@ class Cards(QFrame):
         
         # self.time = datetime.now().strftime("%H:%M")
         self.request = APIRequest(name_city, "weather.json")
-        self.request.cards_data()
+        self.request.data()
         self.TIME()
         self.installEventFilter(self)
         self.characteristics(city = name_city, time = str(self.city_time),
@@ -54,7 +57,8 @@ class Cards(QFrame):
         # self.timer.timeout.connect(self.TIME)
         # self.timer.start(60000)
         # self.text_time.setText(self.city_time)
-        
+        # self.city_info = CityInfo(main_frame, main_layout)
+
     def TIME (self):
         self.timezone_offset = self.request._data_["timezone"]
         # 3. Створюємо об'єкт часового поясу міста
@@ -88,6 +92,14 @@ class Cards(QFrame):
         text_min_max_temperature.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
         self.right_part.layout.addWidget(text_min_max_temperature)
 
+    def create_menu_info(self):
+            self.request_info_city = APIRequest(self.CITY, "weather_info.json")
+            self.menu_info_top = Frame(parent = CityInfo.menu_info, width = 358, height = 27)
+            self.label_position = QLabel(text = "➢ Поточна позиція")
+            self.label_position.setFixedSize(152, 19)
+            self.label_position.setStyleSheet("color: white; font-weight: 500; font-size: 16px; font: Roboto")
+            self.menu_info_top.layout.addWidget(self.label_position)
+
     def eventFilter(self, obj, event: QMouseEvent):
         if obj == self:
             if event.type() == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
@@ -98,7 +110,10 @@ class Cards(QFrame):
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
                 self.text_city.setText(f"➢ {self.CITY}")
                 self.clicked = True
-                self.request_info_city = APIRequest(self.CITY, "weather_info.json")
+                self.create_menu_info()
+                # self.request_info_city = APIRequest(self.CITY, "weather_info.json")
+                # CityInfo(self.main_frame, self.main_layout).create_menu_info(self.CITY)
+                
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
             elif event.type() == QEvent.Type.Leave and self.clicked == False:

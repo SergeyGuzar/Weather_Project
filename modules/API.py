@@ -14,9 +14,10 @@ class APIRequest():
         self.path = os.path.abspath(self.path)
         with open(self.path, "w") as file:
             json.dump(response, file, indent=4)
-    def cards_data(self):
+    def data(self):
         with open(self.path, "r") as file:
             self._data_ = json.load(file)
+            self.city = self._data_["name"]
             self.weather = self._data_["weather"][0]["description"]
             self.temperature = int(self._data_["main"]["temp"])
             self.min_max_temperature = int(self._data_["main"]["temp_min"]), int(self._data_["main"]["temp_max"])
