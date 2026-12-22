@@ -32,7 +32,15 @@ class MainWindow(QMainWindow):
         conteiner = Container(self.main_frame, self, self.main_frame.layout)
         city_info = CityInfo(self.main_frame, self.main_frame.layout)
         
-
+        for city in conteiner.city_list:
+            self.card = Cards(city, conteiner.scroll_content,
+                            conteiner.scroll_content.layout,
+                            conteiner,
+                            conteiner.cards_dict,
+                            self.main_frame,
+                            city_info.create_menu_info, 
+                            city_info.label_img)
+        
 
 
 main_window = MainWindow()

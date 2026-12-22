@@ -1,44 +1,45 @@
 {
     "coord": {
-        "lon": 35.0418,
-        "lat": 48.468
+        "lon": 21.0118,
+        "lat": 52.2298
     },
     "weather": [
         {
-            "id": 803,
-            "main": "Clouds",
-            "description": "\u0440\u0432\u0430\u043d\u0456 \u0445\u043c\u0430\u0440\u0438",
-            "icon": "04n"
+            "id": 701,
+            "main": "Mist",
+            "description": "\u0434\u0438\u043c\u043a\u0430",
+            "icon": "50n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": -4.02,
-        "feels_like": -8.53,
-        "temp_min": -4.02,
-        "temp_max": -4.02,
-        "pressure": 1027,
-        "humidity": 97,
-        "sea_level": 1027,
-        "grnd_level": 1015
+        "temp": 5.68,
+        "feels_like": 4.1,
+        "temp_min": 5.36,
+        "temp_max": 6.79,
+        "pressure": 1011,
+        "humidity": 96,
+        "sea_level": 1011,
+        "grnd_level": 1000
     },
-    "visibility": 10000,
+    "visibility": 4900,
     "wind": {
-        "speed": 3.2,
-        "deg": 333,
-        "gust": 6.14
+        "speed": 2.06,
+        "deg": 90
     },
     "clouds": {
-        "all": 78
+        "all": 75
     },
-    "dt": 1797361990,
+    "dt": 1797968836,
     "sys": {
-        "country": "UA",
-        "sunrise": 1797312290,
-        "sunset": 1797342299
+        "type": 2,
+        "id": 2110878,
+        "country": "PL",
+        "sunrise": 1797921805,
+        "sunset": 1797949520
     },
-    "timezone": 7200,
-    "id": 709930,
-    "name": "Dnipro",
+    "timezone": 3600,
+    "id": 756135,
+    "name": "Warsaw",
     "cod": 200
 }

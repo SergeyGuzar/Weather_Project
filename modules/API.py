@@ -21,3 +21,5 @@ class APIRequest():
             self.weather = self._data_["weather"][0]["description"]
             self.temperature = int(self._data_["main"]["temp"])
             self.min_max_temperature = int(self._data_["main"]["temp_min"]), int(self._data_["main"]["temp_max"])
+            self.icon = str(self._data_["weather"][0]["icon"])
+            

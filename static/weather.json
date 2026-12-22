@@ -1,45 +1,45 @@
 {
     "coord": {
-        "lon": -0.1257,
-        "lat": 51.5085
+        "lon": -3.7026,
+        "lat": 40.4165
     },
     "weather": [
         {
-            "id": 803,
+            "id": 804,
             "main": "Clouds",
-            "description": "\u0440\u0432\u0430\u043d\u0456 \u0445\u043c\u0430\u0440\u0438",
+            "description": "\u0445\u043c\u0430\u0440\u043d\u043e",
             "icon": "04n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 11.74,
-        "feels_like": 11.35,
-        "temp_min": 10.95,
-        "temp_max": 12.52,
-        "pressure": 1020,
-        "humidity": 91,
-        "sea_level": 1020,
-        "grnd_level": 1017
+        "temp": 8.6,
+        "feels_like": 7.51,
+        "temp_min": 6.47,
+        "temp_max": 9.63,
+        "pressure": 1023,
+        "humidity": 59,
+        "sea_level": 1023,
+        "grnd_level": 941
     },
     "visibility": 10000,
     "wind": {
-        "speed": 5.66,
-        "deg": 210
+        "speed": 2.06,
+        "deg": 290
     },
     "clouds": {
-        "all": 75
+        "all": 100
     },
-    "dt": 1797361731,
+    "dt": 1797968937,
     "sys": {
         "type": 2,
-        "id": 2075535,
-        "country": "GB",
-        "sunrise": 1797321581,
-        "sunset": 1797349894
+        "id": 2084029,
+        "country": "ES",
+        "sunrise": 1797924890,
+        "sunset": 1797958302
     },
-    "timezone": 0,
-    "id": 2643743,
-    "name": "London",
+    "timezone": 3600,
+    "id": 3117735,
+    "name": "Madrid",
     "cod": 200
 }

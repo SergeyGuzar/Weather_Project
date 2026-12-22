@@ -7,5 +7,4 @@ class Size():
         self.height_screen =screen_size.height()
         self.WIDTH_WINDOW = self.width_screen
         self.HEIGHT_WINDOW = self.height_screen
-        # cards_procent_width = 26
-        # self.cards_width = self.WIDTH_WINDOW * (cards_procent_width / 100)
+

@@ -6,12 +6,16 @@ from datetime import datetime, timedelta, timezone
 from modules.API import APIRequest
 from modules.city_info import CityInfo
 from modules.frames import Frame
+from modules.image import Image_load
 
 
 class Cards(QFrame):
-    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, main_frame):
+    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, main_frame, update_label, picture_parent):
         super().__init__(parent_frame)
 
+        self.update_label = update_label
+        self.picture_parent = picture_parent
+        
         self.main_frame = main_frame
         self.main_layout = main_layout
         self.setStyleSheet("background: transparent; border-radius: 6px")
@@ -92,13 +96,6 @@ class Cards(QFrame):
         text_min_max_temperature.setStyleSheet("font-family: Robot; font-size: 12px; color: white; font-weight: 500")
         self.right_part.layout.addWidget(text_min_max_temperature)
 
-    def create_menu_info(self):
-            self.request_info_city = APIRequest(self.CITY, "weather_info.json")
-            self.menu_info_top = Frame(parent = CityInfo.menu_info, width = 358, height = 27)
-            self.label_position = QLabel(text = "➢ Поточна позиція")
-            self.label_position.setFixedSize(152, 19)
-            self.label_position.setStyleSheet("color: white; font-weight: 500; font-size: 16px; font: Roboto")
-            self.menu_info_top.layout.addWidget(self.label_position)
 
     def eventFilter(self, obj, event: QMouseEvent):
         if obj == self:
@@ -110,10 +107,12 @@ class Cards(QFrame):
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
                 self.text_city.setText(f"➢ {self.CITY}")
                 self.clicked = True
-                self.create_menu_info()
-                # self.request_info_city = APIRequest(self.CITY, "weather_info.json")
-                # CityInfo(self.main_frame, self.main_layout).create_menu_info(self.CITY)
-                
+                self.request_info_city = APIRequest(self.CITY, "weather_info.json")
+                self.request_info_city.data()
+                self.degrees = "°"
+                self.picture = Image_load(folder_name = "pac.1",img_name = self.request_info_city.icon, parents = self.picture_parent, width = 113, height = 87, create_label= False )
+                self.update_label(self.CITY, self.picture.pixmap, f"{self.request_info_city.temperature}{self.degrees}")
+
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
             elif event.type() == QEvent.Type.Leave and self.clicked == False:
