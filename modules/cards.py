@@ -7,7 +7,7 @@ from modules.API import APIRequest
 from modules.city_info import CityInfo
 from modules.frames import Frame
 from modules.image import Image_load
-
+from PyQt6.QtCore import QTimer
 
 class Cards(QFrame):
     def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, main_frame, update_label, picture_parent):
@@ -46,29 +46,35 @@ class Cards(QFrame):
 
         
         
-        
 
-        
-        # self.time = datetime.now().strftime("%H:%M")
         self.request = APIRequest(name_city, "weather.json")
         self.request.data()
-        self.TIME()
         self.installEventFilter(self)
+        self.TIME()
         self.characteristics(city = name_city, time = str(self.city_time),
                         weather = self.request.weather, temperature = self.request.temperature, min_max_temperature = self.request.min_max_temperature)
 
-        # self.timer = QTimer()
-        # self.timer.timeout.connect(self.TIME)
-        # self.timer.start(60000)
-        # self.text_time.setText(self.city_time)
-        # self.city_info = CityInfo(main_frame, main_layout)
+
+
+
+        self.timer = QTimer()
+        self.timer.timeout.connect(self.update_time)
+        self.timer.start(1000)
+        self.update_time()
+
+    def update_time(self):
+        now = datetime.now(self.city_time_zone)
+        self.current_time = now.strftime("%H:%M")
+        self.text_time.setText(self.current_time)
+
+
 
     def TIME (self):
         self.timezone_offset = self.request._data_["timezone"]
         # 3. Створюємо об'єкт часового поясу міста
-        self.city_tz = timezone(timedelta(seconds=self.timezone_offset))
+        self.city_time_zone = timezone(timedelta(seconds=self.timezone_offset))
         # 4. Отримуємо поточний час із врахуванням цього поясу
-        self.city_time = datetime.now(self.city_tz).strftime("%H:%M")
+        self.city_time = datetime.now(self.city_time_zone).strftime("%H:%M")
         
     
 
@@ -99,6 +105,7 @@ class Cards(QFrame):
 
     def eventFilter(self, obj, event: QMouseEvent):
         if obj == self:
+            
             if event.type() == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
                 for card in self.cards_dict.values():
                     card.setStyleSheet("background-color: transparent; border-radius: 6px")
@@ -107,12 +114,8 @@ class Cards(QFrame):
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
                 self.text_city.setText(f"➢ {self.CITY}")
                 self.clicked = True
-                self.request_info_city = APIRequest(self.CITY, "weather_info.json")
-                self.request_info_city.data()
-                self.degrees = "°"
-                self.picture = Image_load(folder_name = "pac.1",img_name = self.request_info_city.icon, parents = self.picture_parent, width = 113, height = 87, create_label= False )
-                self.update_label(self.CITY, self.picture.pixmap, f"{self.request_info_city.temperature}{self.degrees}")
-
+                self.update_label(self.CITY)
+                
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")
             elif event.type() == QEvent.Type.Leave and self.clicked == False:

@@ -1,9 +1,7 @@
-
 from PIL import Image
 from PIL.ImageQt import ImageQt
 
 import requests, dotenv, json, os
-# from datetime import datetime, timedelta, timezone
 class APIRequest():
     dotenv.load_dotenv()
     def __init__(self, city , file_name: str):
@@ -18,7 +16,7 @@ class APIRequest():
         with open(self.path, "r") as file:
             self._data_ = json.load(file)
             self.city = self._data_["name"]
-            self.weather = self._data_["weather"][0]["description"]
+            self.weather = self._data_["weather"][0]["description"].capitalize()
             self.temperature = int(self._data_["main"]["temp"])
             self.min_max_temperature = int(self._data_["main"]["temp_min"]), int(self._data_["main"]["temp_max"])
             self.icon = str(self._data_["weather"][0]["icon"])

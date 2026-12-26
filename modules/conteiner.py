@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import QFrame, QScrollArea, QVBoxLayout, QHBoxLayout, QPushButton
 from modules.cards import *                                                                                                                                                         
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon
 from modules.image import Image_load
 import requests, dotenv, json, os
 class Container(QScrollArea):
@@ -16,6 +17,7 @@ class Container(QScrollArea):
         self.frame_scroll.layout.addWidget(self.button_on_off,  alignment= Qt.AlignmentFlag.AlignRight)
         self.switch = "light"
         
+        
         self.switch_button = Image_load("another", self.switch, self.button_on_off, 44, 24)
         self.button_on_off.setStyleSheet("background: transparent; border-radius: 2px")
         self.button_on_off.setFixedSize(52,24)
@@ -23,10 +25,12 @@ class Container(QScrollArea):
         def button_on_of_clicked():
             if self.switch == "light":
                 self.switch = "dark"
-                self.switch_button_off = Image_load("another", self.switch, self.button_on_off, 44, 24)
+            
             else:
                 self.switch = "light"
-                self.switch_button = Image_load("another", self.switch, self.button_on_off, 44, 24)
+            self.switch_button.deleteLater()
+            self.switch_button = Image_load("another", self.switch, self.button_on_off, 44, 24)
+    
         self.button_on_off.clicked.connect(button_on_of_clicked)
         
         self.setFixedWidth(350)

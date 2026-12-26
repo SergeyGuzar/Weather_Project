@@ -4,6 +4,7 @@ from modules.conteiner import Container
 from modules.city_info import CityInfo
 from modules.cards import Cards
 from modules.frames import Frame
+
 from modules.sizes import *
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -39,7 +40,7 @@ class MainWindow(QMainWindow):
                             conteiner.cards_dict,
                             self.main_frame,
                             city_info.create_menu_info, 
-                            city_info.label_img)
+                            city_info.label_img                            )
         
 
 
