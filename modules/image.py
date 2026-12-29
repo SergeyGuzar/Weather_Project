@@ -9,7 +9,7 @@ from PyQt6.QtSvgWidgets import QSvgWidget
 
 
 class Image_load(QSvgWidget):
-    def __init__(self, folder_name: str, img_name: str, parents: QFrame, width: int, height: int, create_label: bool = True, layout = QHBoxLayout()):
+    def __init__(self, folder_name: str, img_name: str, parents: QFrame, width: int = None, height: int = None, create_label: bool = True, layout = QHBoxLayout()):
         super().__init__(parents)
         self.folder_name = folder_name
         # self.path = os.path.join(__file__,"..","..", "images",f"{folder_name}",f"{img_name}.svg")
@@ -21,8 +21,8 @@ class Image_load(QSvgWidget):
         self.load(os.path.abspath(path))
         self.show()
         self.layout = layout
-        
-        self.setFixedSize(width, height)
+        if width != None and height != None:
+            self.setFixedSize(width, height)
 
 
 

@@ -10,7 +10,7 @@ from modules.image import Image_load
 from PyQt6.QtCore import QTimer
 
 class Cards(QFrame):
-    def __init__(self, name_city, parent_frame: QFrame, main_layout: QHBoxLayout, scroll, cards_dict: dict, main_frame, update_label, picture_parent):
+    def __init__(self, name_city, parent_frame: QFrame, main_layout: QVBoxLayout, scroll, cards_dict: dict, main_frame, update_label, picture_parent):
         super().__init__(parent_frame)
 
         self.update_label = update_label
@@ -18,16 +18,30 @@ class Cards(QFrame):
         
         self.main_frame = main_frame
         self.main_layout = main_layout
-        self.setStyleSheet("background: transparent; border-radius: 6px")
+        self.setStyleSheet("background: transparent; border-radius: 6px; ")
         self.setFixedSize(330, 98)
         main_layout.addWidget(self)
         
+        # self.cards_frame = Frame(self.main_frame)
+        # self.setStyleSheet("background: transparent; border-radius: 6px")
+        # self.setFixedSize(330, 98)
 
         self.layout = QHBoxLayout(self)
         self.layout.setContentsMargins(0, 5, 10, 5)
-    
+
+        # self.frame = Frame(self, background = "transparent", width = 330, height = 95, layout_class = QHBoxLayout)
+        # self.layout.addWidget(self.frame)
+
+        self.line = Frame(self)
+        self.line.setFixedSize(330,1)
+        self.line.setStyleSheet("background-color: rgba(255, 255, 255, 0.2)")
+        main_layout.addWidget(self.line)
         
-        self.left_part = Frame(parent = self, width = 160, height= 88)
+
+        # self.layout.setContentsMargins(0, 5, 10, 5)
+
+        
+        self.left_part = Frame(parent = self, width = 180, height= 88)
         self.layout.addWidget(self.left_part)
         self.left_part.layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
         
@@ -38,7 +52,7 @@ class Cards(QFrame):
         self.clicked = False
         
 
-        self.right_part = Frame(parent = self, width = 170, height= 88)
+        self.right_part = Frame(parent = self,  width = 150, height= 88)
         self.layout.addWidget(self.right_part)
         self.right_part.layout.setContentsMargins(0, 0, 10, 0)
         self.right_part.layout.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -81,6 +95,7 @@ class Cards(QFrame):
 
     def characteristics(self, city, time, weather, temperature, min_max_temperature):
         self.text_city = QLabel(text = city, parent = self.left_part)
+        self.text_city.setFixedHeight(28)
         self.text_city.setStyleSheet("font-family: Robot; font-size: 24px; font-weight: 500; color: white")
         self.left_part.layout.addWidget(self.text_city)
     
@@ -94,6 +109,7 @@ class Cards(QFrame):
         self.left_part.layout.addWidget(text_weather)
 
         text_temperature = QLabel(text = str(temperature), parent = self.right_part )
+        # text_temperature.setFixedHeight(52)
         text_temperature.setStyleSheet("font-family: Robot; font-size: 44px; color: white; font-weight: 500")
         self.right_part.layout.addWidget(text_temperature)
         text_temperature.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -115,6 +131,7 @@ class Cards(QFrame):
                 self.text_city.setText(f"➢ {self.CITY}")
                 self.clicked = True
                 self.update_label(self.CITY)
+                # self.change_city_size(self.CITY)
                 
             elif event.type() == QEvent.Type.Enter and self.clicked == False:
                 self.setStyleSheet("background-color: rgba(0, 0, 0, 0.2); border-radius: 6px")

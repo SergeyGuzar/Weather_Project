@@ -1,45 +1,45 @@
 {
     "coord": {
-        "lon": -3.7026,
-        "lat": 40.4165
+        "lon": 21.0118,
+        "lat": 52.2298
     },
     "weather": [
         {
-            "id": 800,
-            "main": "Clear",
-            "description": "\u0447\u0438\u0441\u0442\u0435 \u043d\u0435\u0431\u043e",
-            "icon": "01d"
+            "id": 803,
+            "main": "Clouds",
+            "description": "\u0440\u0432\u0430\u043d\u0456 \u0445\u043c\u0430\u0440\u0438",
+            "icon": "04d"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 15.68,
-        "feels_like": 14.53,
-        "temp_min": 13.68,
-        "temp_max": 16.82,
-        "pressure": 1032,
-        "humidity": 47,
-        "sea_level": 1032,
-        "grnd_level": 950
+        "temp": 5.69,
+        "feels_like": 1,
+        "temp_min": 4.9,
+        "temp_max": 6.55,
+        "pressure": 1010,
+        "humidity": 85,
+        "sea_level": 1010,
+        "grnd_level": 999
     },
     "visibility": 10000,
     "wind": {
-        "speed": 0.51,
-        "deg": 0
+        "speed": 8.23,
+        "deg": 270
     },
     "clouds": {
-        "all": 0
+        "all": 75
     },
-    "dt": 1798293126,
+    "dt": 1798548306,
     "sys": {
         "type": 2,
-        "id": 2084029,
-        "country": "ES",
-        "sunrise": 1798270588,
-        "sunset": 1798304035
+        "id": 2110878,
+        "country": "PL",
+        "sunrise": 1798526719,
+        "sunset": 1798554609
     },
     "timezone": 3600,
-    "id": 3117735,
-    "name": "Madrid",
+    "id": 756135,
+    "name": "Warsaw",
     "cod": 200
 }
